@@ -13,10 +13,10 @@
     "not_found_handling": "none"
   },
 
-  // Temporary address while schuwelichtoplossingen.nl moves to Cloudflare. Swap for:
-  //   { "pattern": "schuwelichtoplossingen.nl", "custom_domain": true },
-  //   { "pattern": "www.schuwelichtoplossingen.nl", "custom_domain": true }
-  "routes": [{ "pattern": "schuwe.toffepeer.net", "custom_domain": true }],
+  "routes": [
+    { "pattern": "www.schuwelichtoplossingen.nl", "custom_domain": true },
+    { "pattern": "schuwelichtoplossingen.nl", "custom_domain": true }
+  ],
 
   // Burst limit on the booking form: 3 requests per minute per visitor, per Cloudflare location.
   // The hourly and daily caps live in server/booking.ts.
@@ -32,7 +32,7 @@
   // `npx wrangler secret put <NAME>`, never in this file.
   // BOOKING_DRY_RUN=1: the form validates and logs but sends nothing. Remove once Resend is set up.
   "vars": {
-    "BOOKING_DRY_RUN": "1"
+    "BOOKING_DRY_RUN": "0"
   },
 
   // Worker logs for the booking API (errors, dry-run lines) in the dashboard.
