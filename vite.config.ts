@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { handleBooking } from './server/booking';
+import { handleBooking } from './server/booking.ts';
 
 // Serves POST /api/booking during `npm run dev`, with the same handler as production.
 // Without RESEND_API_KEY in .env it runs dry: it validates and logs instead of sending.

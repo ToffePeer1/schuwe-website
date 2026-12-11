@@ -31,20 +31,24 @@ npm run preview    # build, then run the real Worker locally in Cloudflare's run
 
 ## Deploy (Cloudflare)
 
-One-time:
+Every push to `main` deploys automatically (`.github/workflows/ci.yml`): GitHub Actions runs the tests and the build,
+then `wrangler deploy`. Pull requests only get the tests and the build.
 
-```bash
-npx wrangler login
-```
+One-time setup for the automatic deploys:
 
-Then every deploy:
+1. **API token.** Cloudflare dashboard → Manage account → Account API tokens → Create token → template
+   **Edit Cloudflare Workers**. Account resources: your account. Zone resources: the zone(s) the site runs on
+   (`toffepeer.net` now, `schuwelichtoplossingen.nl` later); the template's *Zone → Workers Routes → Edit*
+   is what lets a deploy attach the domain.
+2. **Account ID.** Shown on the Workers & Pages overview, or run `npx wrangler whoami`.
+3. **GitHub.** Repository → Settings → Secrets and variables → Actions → add the secrets
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-```bash
-npm run deploy     # type check, build, wrangler deploy
-```
+Deploying by hand still works (after `npx wrangler login`): `npm run deploy`.
 
 The Worker is called `schuwe-website`. `wrangler.jsonc` attaches it to `schuwe.toffepeer.net` for now; once
-`schuwelichtoplossingen.nl` is on Cloudflare, swap the `routes` entry for the two lines in the comment there and deploy again.
+`schuwelichtoplossingen.nl` is on Cloudflare, swap the `routes` entry for the two lines in the comment there
+(and the `url` in the workflow) and push.
 
 ### Booking mail (Resend)
 
@@ -71,7 +75,8 @@ and caps in the handler (5 per hour per visitor, 30 per hour and 100 per day for
 ## Analytics
 
 - **Page views:** Cloudflare Web Analytics (dashboard → Analytics & Logs → Web Analytics). Cookie-free, so no cookie banner.
-  Enable it for the site's hostname; `public/_headers` already allows its script in the Content-Security-Policy.
+  For a hostname on Cloudflare it injects its script automatically; `public/_headers` already allows that script in the
+  Content-Security-Policy. Check in the browser's Network tab (filter `cloudflareinsights`) that `beacon.min.js` loads.
 - **Booking API logs:** dashboard → Workers & Pages → `schuwe-website` → Logs (errors and dry-run lines).
 
 ## WhatsApp
@@ -80,6 +85,9 @@ Set `VITE_WHATSAPP_URL` in `.env` before building to show a WhatsApp button, for
 usernames are available in the Netherlands. Leave it empty and the button stays hidden. No phone number is published.
 
 ## Media
+
+Only files the site uses belong in `public/`: a test (`src/media.test.ts`) fails on any file there that `src/media.ts`
+or `index.html` doesn't refer to, and on any referenced file that is missing.
 
 All clips are cut so that no face is recognizable: empty rooms, beams above the crowd, and backlit silhouettes from behind.
 The strobe clip has its faces blurred (see `scripts/strobe/README.md`); it flashes, so the site only plays it on request.

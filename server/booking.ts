@@ -1,8 +1,8 @@
 // POST /api/booking: validates a booking request and mails it to the owners through Resend.
 // Written against the web-standard Request/Response: it runs in the Cloudflare Worker (worker/index.ts)
 // and in the Vite dev server (vite.config.ts).
-import { MIN_FILL_MS, validateBooking, isUpcoming, type Booking, type FieldErrors } from '../src/booking/schema';
-import { ipKey } from './ip';
+import { MIN_FILL_MS, validateBooking, isUpcoming, type Booking, type FieldErrors } from '../src/booking/schema.ts';
+import { ipKey } from './ip.ts';
 
 /** Dates are about parties in the Netherlands, whatever the server's own time zone. */
 const TIME_ZONE = 'Europe/Amsterdam';
