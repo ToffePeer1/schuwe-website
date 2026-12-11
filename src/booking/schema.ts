@@ -35,7 +35,7 @@ export function isPhoneNumber(value: string): boolean {
 
 const isEmail = (value: string): boolean => z.email().safeParse(value).success;
 
-export const CONTACT_MISSING = 'Vul je e-mailadres of telefoonnummer in, dan kunnen we je bereiken.';
+export const CONTACT_MISSING = 'Vul een e-mailadres of telefoonnummer in.';
 
 const bookingSchema = z.object({
   name: text(80, 'Vul je naam in.').min(2, 'Vul je naam in.'),

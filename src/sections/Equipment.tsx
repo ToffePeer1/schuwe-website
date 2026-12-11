@@ -10,7 +10,7 @@ export function Equipment() {
   return (
     <section className={styles.section} aria-labelledby="spullen">
       <div className={styles.head}>
-        <Heading id="spullen" title="Wat we meenemen" />
+        <Heading id="spullen" title="Apparatuur" />
         <figure className={styles.figure}>
           <Picture still={stills.laserFan} className={styles.photo} />
           <figcaption className={styles.caption}>Een van de kleine lasers, in de rook.</figcaption>

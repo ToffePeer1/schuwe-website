@@ -23,7 +23,7 @@ export function Footage() {
   return (
     <section className={styles.section} aria-labelledby="beeld">
       <div className={styles.head}>
-        <Heading id="beeld" title="Zo ziet het eruit" sub="Beelden van feesten waar we het licht deden." />
+        <Heading id="beeld" title="Zo ziet het eruit" sub="Beelden van eerdere feesten." />
       </div>
 
       <div className={styles.reel} role="region" aria-label="Filmpjes, scroll opzij voor meer" tabIndex={0}>

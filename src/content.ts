@@ -1,5 +1,6 @@
-// All copy and facts on the site. Keep it plain: say what something is or does.
-// No prices, no claims we can't back up.
+// All copy and facts on the site. Tone: professional and plain; say what something is or does.
+// First person (we/wij/ons) only in the intro, the slogan and the "Boek ons" button. No prices, no claims
+// that can't be backed up.
 
 export const brand = {
   /** Always two lines: "Feest?" above "Wij regelen het licht.", never on one line. */
@@ -60,7 +61,7 @@ export const fixtures: Fixture[] = [
     count: 1,
     name: 'Eigen controller',
     model: 'Zelfgebouwd',
-    does: 'Hiermee bedienen we de grote laser en de moving head vanaf een telefoon.',
+    does: 'Bedient de grote laser en de moving head vanaf een telefoon of tablet.',
   },
 ];
 
@@ -68,32 +69,32 @@ export const fixtures: Fixture[] = [
 export const controller = {
   title: 'Zelfgebouwde controller',
   lead:
-    'De grote laser en de moving head bedienen we met een kastje dat we zelf hebben gemaakt. ' +
-    'We verbinden een telefoon met de wifi van het kastje en regelen alles in de browser.',
+    'De grote laser en de moving head draaien op een zelf ontworpen controller: een kastje met eigen wifi, ' +
+    'te bedienen vanuit de browser op een telefoon of tablet.',
   points: [
-    { title: 'Presets', text: 'Een knop per effect, met een tekening van wat de laser dan laat zien.' },
+    { title: 'Presets', text: 'Eén knop per effect, met een tekening van wat de laser laat zien.' },
     { title: 'Shows', text: 'Een reeks effecten die achter elkaar blijft lopen, ook als de telefoon op slot gaat.' },
-    { title: 'Lichttafel', text: 'Elk kanaal los instellen, als we iets heel specifieks willen.' },
+    { title: 'Lichttafel', text: 'Elk kanaal afzonderlijk in te stellen, voor een specifieke look.' },
     {
       title: 'Hoogtegrens',
-      text: 'Ter plekke stellen we in hoe laag de grote laser mag schijnen. Het kastje houdt zich daaraan, ook bij presets en shows.',
+      text: 'Per locatie wordt ingesteld hoe laag de grote laser mag schijnen. De controller houdt zich daaraan, ook bij presets en shows.',
     },
   ],
   hardware: 'ESP32 met een DMX-module en XLR-aansluiting, in een 3D-geprinte behuizing.',
 } as const;
 
 export const howItWorks = [
-  { step: 'Aanvraag', text: 'Laat via het formulier weten wanneer en waar je feest is.' },
-  { step: 'Voorstel', text: 'We sturen je een voorstel met wat we meenemen en wat het kost.' },
-  { step: 'Feest', text: 'We brengen alles, bouwen het op en halen het na afloop weer op.' },
+  { step: 'Aanvraag', text: 'Laat via het formulier weten wanneer en waar het feest is.' },
+  { step: 'Voorstel', text: 'Je ontvangt een voorstel met de set die past en de prijs.' },
+  { step: 'Feest', text: 'Alles wordt gebracht, opgebouwd en na afloop weer opgehaald.' },
 ] as const;
 
 /** Only the big laser is strong enough to be dangerous; say exactly that. */
 export const safety = {
   title: 'Veilig met de grote laser',
   text:
-    'Van alles wat we meenemen kan alleen de grote laser (500 mW) schade aan ogen doen. ' +
-    'Die hangen we boven ooghoogte, en de hoogtegrens in onze controller zorgt dat hij daar blijft. ' +
+    'Van de hele set kan alleen de grote laser (500 mW) schade aan ogen doen. ' +
+    'Hij hangt altijd boven ooghoogte, en een hoogtegrens in de controller zorgt dat hij daar blijft. ' +
     'De andere lampen zijn daar niet sterk genoeg voor.',
 } as const;
 
@@ -102,6 +103,6 @@ export const contact = {
   /** Set VITE_WHATSAPP_URL (e.g. https://wa.me/<username>) to show a WhatsApp button; empty hides it. */
   whatsappUrl: (import.meta.env.VITE_WHATSAPP_URL as string | undefined)?.trim() || null,
   formTitle: 'Boek ons',
-  formLead: 'Vul in wat je al weet. We nemen contact met je op via mail of telefoon.',
-  success: 'Bedankt, we hebben je aanvraag ontvangen. We nemen zo snel mogelijk contact met je op.',
+  formLead: 'Vul in wat je al weet; je krijgt een reactie per mail of telefoon.',
+  success: 'Bedankt, je aanvraag is ontvangen. Je krijgt zo snel mogelijk een reactie.',
 } as const;

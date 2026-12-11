@@ -29,7 +29,7 @@ export function Booking() {
         {contact.whatsappUrl && (
           <p className={styles.whatsapp}>
             <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
-              Liever WhatsApp? Stuur ons een bericht
+              Liever WhatsApp? Stuur een bericht
             </a>
           </p>
         )}

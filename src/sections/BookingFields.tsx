@@ -44,7 +44,7 @@ export function BookingFields({ booking }: { booking: UseBooking }) {
         <input {...props('name')} type="text" autoComplete="name" required />
       </Field>
 
-      <p className={`${styles.pairNote} ${styles.wide}`}>Hoe kunnen we je bereiken? Een van de twee is genoeg.</p>
+      <p className={`${styles.pairNote} ${styles.wide}`}>Hoe ben je bereikbaar? Een van de twee is genoeg.</p>
       <Field id={field('email').id} label="E-mail" error={contactError ? undefined : errors.email} errorId={errorId('email')}>
         <input {...props('email')} type="email" autoComplete="email" inputMode="email" />
       </Field>
@@ -103,7 +103,7 @@ export function BookingFields({ booking }: { booking: UseBooking }) {
         )}
       </fieldset>
 
-      <Field id={field('message').id} label="Nog iets dat we moeten weten?" hint="(mag leeg)" error={errors.message} errorId={errorId('message')} className={styles.wide}>
+      <Field id={field('message').id} label="Opmerkingen" hint="(mag leeg)" error={errors.message} errorId={errorId('message')} className={styles.wide}>
         <textarea {...props('message')} rows={3} className={`${styles.input} ${styles.textarea}`} />
       </Field>
 
