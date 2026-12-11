@@ -1,4 +1,4 @@
-// A still as WebP with a JPG fallback, lazy and with its real size so nothing jumps.
+// A photo, lazy-loaded and with its real size so nothing jumps while it loads.
 import type { Still } from '../media';
 
 interface PictureProps {
@@ -8,17 +8,14 @@ interface PictureProps {
 
 export function Picture({ still, className }: PictureProps) {
   return (
-    <picture>
-      <source srcSet={still.src} type="image/webp" />
-      <img
-        className={className}
-        src={still.jpg}
-        alt={still.alt}
-        width={still.width}
-        height={still.height}
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
+    <img
+      className={className}
+      src={still.src}
+      alt={still.alt}
+      width={still.width}
+      height={still.height}
+      loading="lazy"
+      decoding="async"
+    />
   );
 }

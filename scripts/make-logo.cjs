@@ -1,5 +1,5 @@
 // Turns the logo's two words into SVG outlines (Space Grotesk), placed exactly where the brand
-// artwork (1200 x 600) has them. Writes src/components/logoPaths.ts and public/logo*.svg.
+// artwork (1200 x 600) has them. Writes src/components/logoPaths.ts.
 const fs = require('fs');
 const path = require('path');
 const opentype = require('opentype.js');
@@ -51,18 +51,4 @@ export const SUBTITLE_PATH = '${sub.d}';
 `;
 fs.writeFileSync(path.join(project, 'src/components/logoPaths.ts'), ts);
 
-// Beams as in Logo.tsx.
-const SRC = { x: 890, y: 312, r: 22 };
-const beams = [[925, 178], [977, 195], [1012, 247], [1020, 312]].map(([x, y]) => {
-  const dx = x - SRC.x, dy = y - SRC.y, len = Math.hypot(dx, dy), gap = SRC.r + 9;
-  return `<line x1="${(SRC.x + (dx / len) * gap).toFixed(1)}" y1="${(SRC.y + (dy / len) * gap).toFixed(1)}" x2="${x}" y2="${y}"/>`;
-}).join('');
-const mark = (ink) => `<g stroke="#FF2E93" stroke-width="7" stroke-linecap="round">${beams}</g><circle cx="${SRC.x}" cy="${SRC.y}" r="${SRC.r}" fill="${ink}"/>`;
-const svg = (viewBox, body, bg) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Schuwe Lichtoplossingen">${bg ? `<rect x="0" y="0" width="1200" height="600" fill="${bg}"/>` : ''}${body}</svg>\n`;
-
-const full = (ink) => `<path fill="${ink}" d="${name.d}"/>${mark(ink)}<path fill="#25E5FF" d="${sub.d}"/>`;
-fs.writeFileSync(path.join(project, 'public/logo.svg'), svg('160 160 880 285', full('#FFFFFF')));
-fs.writeFileSync(path.join(project, 'public/logo-on-light.svg'), svg('160 160 880 285', full('#0B0B14')));
-fs.writeFileSync(path.join(project, 'public/logo-card.svg'), svg('0 0 1200 600', full('#FFFFFF'), '#0B0B14'));
-console.log('Schuwe font size', name.fontSize, '· Lichtoplossingen font size', sub.fontSize);
+console.log(`Wrote src/components/logoPaths.ts (Schuwe ${name.fontSize}px, Lichtoplossingen ${sub.fontSize}px at 1200 x 600)`);

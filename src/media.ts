@@ -14,7 +14,6 @@ export interface Clip {
 
 export interface Still {
   src: string;
-  jpg: string;
   width: number;
   height: number;
   alt: string;
@@ -32,7 +31,6 @@ const clip = (id: string, width: number, height: number, seconds: number, label:
 
 const still = (id: string, width: number, height: number, alt: string): Still => ({
   src: `/media/${id}.webp`,
-  jpg: `/media/${id}.jpg`,
   width,
   height,
   alt,

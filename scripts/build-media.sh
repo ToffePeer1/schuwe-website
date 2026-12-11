@@ -27,7 +27,6 @@ clip() { # name input start duration filter crf
 
 still() { # name input filter
   local name="$1" in="$2" vf="$3"
-  "$FFMPEG" -v error -y -i "$SRC/$in" -vf "$vf" -q:v 3 "$OUT/$name.jpg"
   "$FFMPEG" -v error -y -i "$SRC/$in" -vf "$vf" -c:v libwebp -quality 80 "$OUT/$name.webp"
   echo "still $name"
 }
