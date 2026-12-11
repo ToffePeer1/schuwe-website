@@ -1,0 +1,41 @@
+.footer {
+  composes: layer stage from '../App.module.css';
+  margin-top: var(--section-gap);
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--hair);
+  display: grid;
+  gap: 2.5rem;
+}
+
+.logo {
+  width: clamp(9rem, 14vw, 13rem);
+  height: auto;
+}
+
+.meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.25rem;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: var(--ink-3);
+}
+
+.meta li:first-child {
+  color: var(--white);
+  font-weight: 400;
+}
+
+.meta a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--magenta);
+}
+
+.meta a:hover {
+  border-bottom-color: var(--white);
+}

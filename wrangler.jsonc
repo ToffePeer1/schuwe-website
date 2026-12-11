@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "schuwe-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-11",
+
+  // The built site. Only /api/* goes through the Worker; everything else is served as a static file.
+  // A path that matches no file gets a plain 404 (it's a one-page site).
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "none"
+  },
+
+  // Temporary address while schuwelichtoplossingen.nl moves to Cloudflare. Swap for:
+  //   { "pattern": "schuwelichtoplossingen.nl", "custom_domain": true },
+  //   { "pattern": "www.schuwelichtoplossingen.nl", "custom_domain": true }
+  "routes": [{ "pattern": "schuwe.toffepeer.net", "custom_domain": true }],
+
+  // Burst limit on the booking form: 3 requests per minute per visitor, per Cloudflare location.
+  // The hourly and daily caps live in server/booking.ts.
+  "ratelimits": [
+    {
+      "name": "BOOKING_BURST",
+      "namespace_id": "2201",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
+
+  // Not secret. Secrets (RESEND_API_KEY, BOOKING_TO_EMAILS, BOOKING_FROM_EMAIL) are set with
+  // `npx wrangler secret put <NAME>`, never in this file.
+  // BOOKING_DRY_RUN=1: the form validates and logs but sends nothing. Remove once Resend is set up.
+  "vars": {
+    "BOOKING_DRY_RUN": "1"
+  },
+
+  // Worker logs for the booking API (errors, dry-run lines) in the dashboard.
+  "observability": {
+    "enabled": true
+  }
+}

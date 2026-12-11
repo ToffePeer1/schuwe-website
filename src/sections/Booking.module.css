@@ -1,0 +1,301 @@
+.section {
+  composes: stage from '../App.module.css';
+  padding-top: var(--section-gap);
+  scroll-margin-top: 2rem;
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.lead {
+  composes: layer from '../App.module.css';
+  max-width: 28rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.whatsapp {
+  composes: layer from '../App.module.css';
+  font-size: 1rem;
+}
+
+.whatsapp a {
+  color: var(--white);
+  text-decoration-color: var(--magenta);
+  text-underline-offset: 0.3em;
+}
+
+.body {
+  composes: layer from '../App.module.css';
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  max-width: 46rem;
+}
+
+.form {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2.25rem 2.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 0;
+}
+
+.optional {
+  font-weight: 300;
+  color: var(--ink-3);
+}
+
+/* Large underlined fields on black. */
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0 0.55rem;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.38);
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--white);
+  transition: border-color 160ms ease;
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.input:hover {
+  border-bottom-color: rgb(255 255 255 / 0.65);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--cyan);
+  box-shadow: 0 1px 0 0 var(--cyan);
+}
+
+/* Empty date and select show their hint in the placeholder grey. */
+.input[type='date']:invalid,
+.select:invalid {
+  color: rgb(255 255 255 / 0.5);
+}
+
+.input[aria-invalid='true'] {
+  border-bottom-color: var(--error);
+}
+
+.input::-webkit-calendar-picker-indicator {
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--night);
+  color: var(--white);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 3.5rem;
+}
+
+.error {
+  font-size: 0.9375rem;
+  color: var(--error);
+}
+
+/* Wishes: checkboxes as chips. */
+.wishes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chipFace {
+  display: inline-block;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 999px;
+  font-size: 1rem;
+  color: var(--ink-2);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.chip:hover .chipFace {
+  border-color: rgb(255 255 255 / 0.65);
+  color: var(--white);
+}
+
+.chipInput:checked + .chipFace {
+  border-color: var(--magenta);
+  background: rgb(255 46 147 / 0.16);
+  color: var(--white);
+}
+
+.chipInput:focus-visible + .chipFace {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.submit {
+  padding: 1rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--night);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: box-shadow 200ms ease;
+}
+
+.submit:hover {
+  box-shadow: 0 0 0 4px rgb(255 46 147 / 0.35), 0 0 32px 4px rgb(255 46 147 / 0.35);
+}
+
+.submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.status {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+
+.status:empty {
+  min-height: 0;
+}
+
+.statusError {
+  color: var(--error);
+}
+
+.statusSent {
+  order: -1;
+  max-width: 30rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--cyan);
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+}
+
+.again {
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--magenta);
+  background: none;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 72rem) {
+  .section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+}
+
+/* "Email or phone": one note above the pair, so it is clear that one of the two is enough. */
+.pairNote {
+  margin-bottom: -1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: var(--ink-3);
+}
+
+/* Nice to know, not important: a smaller field. */
+.small .label {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.small .input {
+  font-size: 1rem;
+  max-width: 10rem;
+}
+
+.mail {
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--magenta);
+}
+
+.mail:hover {
+  border-bottom-color: var(--white);
+}

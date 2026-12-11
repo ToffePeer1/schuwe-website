@@ -1,0 +1,51 @@
+/* Page tokens. All text starts at --stage, which leaves an empty strip on the left on wide
+   screens. Other modules compose .stage and .layer from here. */
+
+.page {
+  --stage: 1.25rem;
+  --edge: 1.25rem;
+  --ink-2: rgb(255 255 255 / 0.78);
+  --ink-3: rgb(255 255 255 / 0.6);
+  --hair: rgb(255 255 255 / 0.14);
+  --error: #ff7ab6;
+  --section-gap: clamp(7rem, 16vw, 15rem);
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--white);
+  font-family: var(--font);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    --stage: clamp(4rem, 16vw, 20rem);
+    --edge: clamp(1.5rem, 5vw, 5rem);
+  }
+}
+
+/* Text sits above media. */
+.layer {
+  position: relative;
+  z-index: 2;
+}
+
+.stage {
+  padding-left: var(--stage);
+  padding-right: var(--edge);
+}
+
+.banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem) var(--edge) 0 var(--stage);
+}
+
+.logo {
+  width: clamp(8rem, 10vw, 10.5rem);
+  height: auto;
+}
+
